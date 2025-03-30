@@ -1,0 +1,2 @@
+C:/Users/DAR-MG/Documents/App develop/clock_app/android/app/.cxx/Debug/3s414d4f/armeabi-v7a/CMakeFiles/edit_cache.dir
+C:/Users/DAR-MG/Documents/App develop/clock_app/android/app/.cxx/Debug/3s414d4f/armeabi-v7a/CMakeFiles/rebuild_cache.dir

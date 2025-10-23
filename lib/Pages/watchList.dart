@@ -62,20 +62,12 @@ class _WatchListState extends State<WatchList> {
                 top: MediaQuery.of(context).size.height / 12,
                 bottom: MediaQuery.of(context).size.height / 30,
                 left: MediaQuery.of(context).size.height / 45,
-                right: MediaQuery.of(context).size.height / 20,
+                right: MediaQuery.of(context).size.height / 45,
               ),
-              child: Column(
-                children: [
-                  SizedBox(
-                    child: Image.asset("assets/1.png"),
-                  ),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  SizedBox(
-                    child: Image.asset("assets/text.png"),
-                  ),
-                ],
+              child: Center(
+                child: Image.asset(
+                  "assets/text.png",
+                ),
               ),
             ),
             ListTile(
@@ -254,7 +246,7 @@ class _WatchListState extends State<WatchList> {
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor:
-                            Theme.of(context).colorScheme.background,
+                            Theme.of(context).colorScheme.inversePrimary,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -262,7 +254,7 @@ class _WatchListState extends State<WatchList> {
                       child: Text(
                         'Add Stopwatch',
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.inversePrimary,
+                          color: Theme.of(context).colorScheme.background,
                           fontWeight: FontWeight.w600,
                           fontSize: 16,
                         ),
@@ -288,7 +280,7 @@ class _WatchListState extends State<WatchList> {
 
     showModalBottomSheet(
       context: context,
-      isScrollControlled: true, // Allow the bottom sheet to expand
+      isScrollControlled: true,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -296,9 +288,7 @@ class _WatchListState extends State<WatchList> {
         return SafeArea(
           child: Padding(
             padding: EdgeInsets.only(
-              bottom: MediaQuery.of(context)
-                  .viewInsets
-                  .bottom, // Adjust for keyboard
+              bottom: MediaQuery.of(context).viewInsets.bottom,
               left: 16,
               right: 16,
               top: 16,
@@ -307,7 +297,6 @@ class _WatchListState extends State<WatchList> {
               builder: (BuildContext context, StateSetter setModalState) {
                 return SafeArea(
                   child: SingleChildScrollView(
-                    // Make the content scrollable
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -423,7 +412,7 @@ class _WatchListState extends State<WatchList> {
                             },
                             style: ElevatedButton.styleFrom(
                               backgroundColor:
-                                  Theme.of(context).colorScheme.background,
+                                  Theme.of(context).colorScheme.inversePrimary,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
@@ -431,9 +420,7 @@ class _WatchListState extends State<WatchList> {
                             child: Text(
                               'Add Timer',
                               style: TextStyle(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .inversePrimary,
+                                color: Theme.of(context).colorScheme.background,
                                 fontWeight: FontWeight.w600,
                                 fontSize: 16,
                               ),

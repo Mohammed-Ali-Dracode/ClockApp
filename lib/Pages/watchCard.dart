@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:clock_app/Pages/notification_service.dart';
 import 'package:flutter/material.dart';
 import 'package:clock_app/Pages/timer_data.dart';
 
@@ -18,33 +19,49 @@ class WatchCard extends StatefulWidget {
   State<WatchCard> createState() => _WatchCardState();
 }
 
-class _WatchCardState extends State<WatchCard> with WidgetsBindingObserver {
-  Timer? _timer;
+class _WatchCardState extends State<WatchCard> {
+  Timer? _uiTimer; // just for UI refresh
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addObserver(this);
-    _startTimerIfNeeded();
+    _startUITimerIfNeeded();
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
-    WidgetsBinding.instance.removeObserver(this);
+    _uiTimer?.cancel();
     super.dispose();
   }
 
-  void _startTimerIfNeeded() {
+  Future<void> _scheduleEndNotification(int durationInSeconds) async {
+    final id = widget.data.hashCode;
+    final title = "⏰ Timer Finished";
+    final body = widget.data.name.isNotEmpty
+        ? widget.data.name
+        : "Your timer is complete!";
+
+    await NotificationService().scheduleNotification(
+      id: id,
+      title: title,
+      body: body,
+      after: Duration(seconds: durationInSeconds),
+    );
+  }
+
+  /// UI ticking (does not affect actual timer logic)
+  void _startUITimerIfNeeded() {
+    _uiTimer?.cancel();
     if (widget.data.isRunning) {
-      _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-        if (widget.data is TimerData && widget.data.remainingTime <= 0) {
-          widget.data.stop();
-          _timer?.cancel();
-        }
+      _uiTimer = Timer.periodic(const Duration(seconds: 1), (_) {
         setState(() {});
         widget.onStateChanged();
       });
+
+      if (widget.data is TimerData) {
+        // Schedule native notification for when it should finish
+        _scheduleEndNotification(widget.data.remainingTime);
+      }
     }
   }
 
@@ -80,10 +97,11 @@ class _WatchCardState extends State<WatchCard> with WidgetsBindingObserver {
                   setState(() {
                     if (widget.data.isRunning) {
                       widget.data.stop();
-                      _timer?.cancel();
+                      _uiTimer?.cancel();
+                      NotificationService().cancel(widget.data.hashCode);
                     } else {
                       widget.data.start();
-                      _startTimerIfNeeded();
+                      _startUITimerIfNeeded();
                     }
                   });
                   widget.onStateChanged();
@@ -96,17 +114,21 @@ class _WatchCardState extends State<WatchCard> with WidgetsBindingObserver {
                     if (widget.data is TimerData) {
                       widget.data.reset();
                       widget.data.remainingTime = widget.data.initialDuration;
+                      NotificationService().cancel(widget.data.hashCode);
                     } else {
                       widget.data.reset();
                     }
-                    _timer?.cancel();
+                    _uiTimer?.cancel();
                   });
                   widget.onStateChanged();
                 },
               ),
               IconButton(
                 icon: const Icon(Icons.delete, color: Colors.red),
-                onPressed: widget.onDelete,
+                onPressed: () {
+                  NotificationService().cancel(widget.data.hashCode);
+                  widget.onDelete();
+                },
               ),
             ],
           ),

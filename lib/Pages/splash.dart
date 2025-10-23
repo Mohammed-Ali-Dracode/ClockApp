@@ -74,7 +74,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Text(
-                        "Made By M.A",
+                        "Made By HEKA",
                         style: TextStyle(
                           fontSize: MediaQuery.of(context).size.width / 27,
                           fontWeight: FontWeight.bold,
